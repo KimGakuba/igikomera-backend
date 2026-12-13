@@ -28,4 +28,6 @@ public interface AnimalSaleRepository extends JpaRepository<AnimalSale, UUID> {
     long countBySaleDate(LocalDate saleDate);
     long countByStatus(SaleStatus status);
 
+    boolean existsByBuyerId(UUID buyerId);
+
 }

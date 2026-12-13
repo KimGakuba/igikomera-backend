@@ -5,6 +5,7 @@ import com.auca.igikomera.repository.BuyerRepository;
 import com.auca.igikomera.repository.SellerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.auca.igikomera.repository.AnimalSaleRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,6 +18,8 @@ public class BuyerService {
     private BuyerRepository buyerRepository;
     @Autowired
     private SellerRepository sellerRepository;
+    @Autowired
+    private AnimalSaleRepository animalSaleRepository;
 
     public String save (Buyer buyer){
         buyerRepository.save(buyer);
@@ -50,9 +53,12 @@ public class BuyerService {
         if (!buyerRepository.existsById(id)) {
             return "The buyer with that id does not exist";
         }
+        if (animalSaleRepository.existsByBuyerId(id)){
+            return "That buyer has animal sales, delete them first";
+        }
         buyerRepository.deleteById(id);
         return "Buyer deleted successfully";
-    }
+        }
 
     public List<Buyer> getByLastName(String lastName) {
         return buyerRepository.findByLastNameIgnoreCaseOrderByFirstNameAsc(lastName);

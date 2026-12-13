@@ -33,6 +33,9 @@ public class BuyerController {
         if (message.equals("The buyer with that id does not exist")) {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
         }
+        if (message.equals("That buyer has animal sales, delete them first")){
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(message, HttpStatus.OK);
     }
     @GetMapping("/{id}")
